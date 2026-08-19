@@ -1,0 +1,647 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --text: #17202a;
+  --muted: #687385;
+  --border: #dce1e7;
+  --accent: #8c341b;
+  --accent-2: #b94a25;
+  --ok: #1f6d40;
+  --warn: #9a6415;
+  --danger: #a43131;
+  --neutral: #5e6978;
+  --blue: #2b65bd;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+button, input, select { font: inherit; }
+button { min-height: 46px; border-radius: 13px; border: 1px solid var(--border); background: var(--panel); color: var(--text); padding: 10px 14px; cursor: pointer; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button:active { transform: translateY(1px); }
+input, select { width: 100%; min-height: 46px; border: 1px solid var(--border); border-radius: 12px; background: #fff; color: var(--text); padding: 9px 11px; }
+.app-shell { width: min(800px, 100%); margin: 0 auto; padding: 14px 14px 38px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.eyebrow { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+h1 { margin: 2px 0 0; font-size: 30px; }
+.subhead { color: var(--muted); font-size: 14px; margin-top: 2px; }
+h2 { margin: 0 0 5px; font-size: 18px; }
+p { margin: 6px 0; line-height: 1.45; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-top: 12px; }
+.trip-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 5px; }
+.seg { border: 0; background: transparent; line-height: 1.15; }
+.seg small { color: inherit; opacity: .78; }
+.seg.active { background: var(--accent); color: #fff; }
+.hero-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.metric { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 13px; min-width: 0; }
+.metric .label, .label { display: block; color: var(--muted); font-size: 12px; margin-bottom: 5px; }
+.metric strong { display: block; font-size: clamp(22px, 6vw, 34px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.metric small { color: var(--muted); }
+.battery-card strong { color: var(--accent-2); }
+.pill { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 6px 10px; font-size: 12px; border: 1px solid currentColor; white-space: nowrap; }
+.pill.ok { color: var(--ok); }
+.pill.warn { color: var(--warn); }
+.pill.danger { color: var(--danger); }
+.pill.neutral { color: var(--neutral); }
+.status-banner { margin-top: 12px; border-radius: 14px; padding: 12px 14px; border: 1px solid currentColor; font-weight: 600; background: #fff; }
+.status-banner.ok { color: var(--ok); }
+.status-banner.warn { color: var(--warn); }
+.status-banner.danger { color: var(--danger); }
+.status-banner.neutral { color: var(--neutral); }
+.map-card { position: relative; margin-top: 12px; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); background: var(--panel); }
+.map-viewport { position: relative; width: 100%; overflow: hidden; background: #dce7ef; }
+#map { height: 410px; width: 100%; background: #dce7ef; }
+.map-fallback { height: 410px; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+.hidden { display: none !important; }
+.map-actions { position: relative; z-index: 900; display: grid; grid-template-columns: 1.15fr 1fr 1fr 1.1fr .8fr; gap: 8px; padding: 10px; border-top: 1px solid var(--border); background: #fff; }
+.section-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.section-title-row p { color: var(--muted); font-size: 13px; }
+.charge-box { display: grid; grid-template-columns: 1.4fr .8fr .9fr; gap: 10px; margin-top: 14px; }
+.charge-box > div { border-top: 1px solid var(--border); padding-top: 10px; }
+.button-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.button-row.three { grid-template-columns: 1fr 1fr 1fr; }
+.inline-form { display: grid; grid-template-columns: 1fr 110px auto; gap: 8px; align-items: end; margin-top: 12px; }
+.inline-form label { color: var(--muted); font-size: 13px; }
+.tiny-note { min-height: 20px; color: var(--muted); font-size: 13px; margin-top: 8px; }
+.settings summary { cursor: pointer; font-weight: 700; }
+.settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+.settings-grid label { color: var(--muted); font-size: 13px; }
+.settings-grid input, .settings-grid select { margin-top: 6px; }
+.charger-list { display: grid; gap: 9px; margin-top: 12px; }
+.charger-row { display: grid; grid-template-columns: 1.6fr .9fr auto; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid var(--border); }
+.charger-row:first-child { border-top: 0; }
+.charger-row small { display: block; color: var(--muted); margin-top: 3px; }
+.charger-row .prediction { text-align: right; }
+.charger-row button { min-width: 112px; }
+.info-card ol { margin: 8px 0 0; padding-left: 22px; }
+.info-card li { margin: 7px 0; line-height: 1.4; }
+footer { color: var(--muted); font-size: 12px; padding: 14px 4px 0; }
+.map-pin { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; background: #fff; border: 2px solid var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+.map-pin.user { border-color: var(--blue); }
+.map-pin.hotel { border-color: var(--ok); }
+.map-pin.off { opacity: .45; filter: grayscale(1); }
+dialog { border: 0; border-radius: 18px; padding: 0; width: min(420px, calc(100% - 28px)); box-shadow: 0 24px 70px rgba(0,0,0,.26); }
+dialog::backdrop { background: rgba(0,0,0,.38); }
+.dialog-body { padding: 18px; }
+.dialog-body label { display: block; color: var(--muted); font-size: 13px; margin: 14px 0 6px; }
+.dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+@media (max-width: 620px) {
+  .app-shell { padding-left: 10px; padding-right: 10px; }
+  .topbar { align-items: flex-start; }
+  .hero-grid { grid-template-columns: 1fr 1fr; }
+  .hero-grid .metric:last-child { grid-column: 1 / -1; }
+  #map, .map-fallback { height: 370px; }
+  .charge-box { grid-template-columns: 1fr 1fr; }
+  .charge-box > div:first-child { grid-column: 1 / -1; }
+  .button-row.three { grid-template-columns: 1fr 1fr; }
+  .button-row.three button:first-child { grid-column: 1 / -1; }
+  .inline-form { grid-template-columns: 1fr 100px; }
+  .inline-form button { grid-column: 1 / -1; }
+  .settings-grid { grid-template-columns: 1fr; }
+  .charger-row { grid-template-columns: 1fr auto; }
+  .charger-row .prediction { grid-column: 1 / 2; text-align: left; }
+  .charger-row button { grid-column: 2; grid-row: 1 / 3; }
+}
+
+
+/* Navegação v3 */
+.navigation-card { overflow: hidden; }
+.nav-next { display: grid; grid-template-columns: 76px 1fr; gap: 14px; align-items: center; margin-top: 14px; padding: 14px; border: 1px solid var(--border); border-radius: 16px; background: #fff; }
+.nav-turn-icon { width: 68px; height: 68px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 38px; background: #f5f6f8; border: 1px solid var(--border); }
+.nav-instruction { min-width: 0; }
+.nav-instruction strong { display: block; font-size: 22px; line-height: 1.15; margin: 3px 0 5px; }
+.nav-instruction small { color: var(--muted); display: block; line-height: 1.35; }
+.nav-meta { display: grid; grid-template-columns: 1.4fr .8fr .8fr; gap: 10px; margin-top: 12px; }
+.nav-meta > div { border-top: 1px solid var(--border); padding-top: 10px; min-width: 0; }
+.nav-meta strong { display: block; overflow: hidden; text-overflow: ellipsis; }
+.nav-following { margin-top: 12px; padding: 10px 12px; border-left: 3px solid var(--accent); background: #f8f8f8; color: var(--muted); border-radius: 0 10px 10px 0; line-height: 1.4; }
+.nav-buttons { margin-top: 12px; }
+.map-pin.turn { border-color: var(--accent-2); font-size: 16px; }
+@media (max-width: 620px) {
+  .nav-next { grid-template-columns: 62px 1fr; padding: 12px; gap: 11px; }
+  .nav-turn-icon { width: 56px; height: 56px; font-size: 31px; }
+  .nav-instruction strong { font-size: 19px; }
+  .nav-meta { grid-template-columns: 1fr 1fr; }
+  .nav-meta > div:first-child { grid-column: 1 / -1; }
+}
+
+/* v5: seguimento de mapa estilo navegação */
+.map-pin.user { transition: transform .25s linear; font-size: 17px; font-weight: 800; }
+#btnCenter { white-space: nowrap; }
+
+
+/* v7: Modo Estrada — visão de navegação local, não visão geral */
+.road-hud {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 700;
+  max-width: calc(100% - 84px);
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.94);
+  border: 1px solid rgba(23,32,42,.14);
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+  pointer-events: none;
+}
+.road-hud span { display: block; font-size: 10px; letter-spacing: .09em; color: var(--muted); font-weight: 800; }
+.road-hud strong { display: block; margin-top: 2px; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.map-pin.user { width: 38px; height: 38px; border-width: 3px; font-size: 19px; }
+@media (max-width: 620px) {
+  #map, .map-fallback { height: 480px; }
+  .road-hud { left: 10px; top: 10px; }
+}
+
+
+/* v9: navegação heading-up + ecrã inteiro */
+.drive-hud {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 710;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.94);
+  border: 1px solid rgba(23,32,42,.14);
+  box-shadow: 0 2px 10px rgba(0,0,0,.14);
+  pointer-events: none;
+}
+.drive-hud > div { min-width: 0; padding: 2px 6px; border-right: 1px solid var(--border); }
+.drive-hud > div:last-child { border-right: 0; }
+.drive-hud span { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .04em; }
+.drive-hud strong { display: block; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 16px; }
+
+.map-card.map-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+.map-card.map-fullscreen .map-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+}
+.map-card.map-fullscreen #map,
+.map-card.map-fullscreen .map-fallback {
+  width: 100%;
+  height: 100% !important;
+  min-height: 0;
+}
+.map-card.map-fullscreen .map-actions {
+  flex: 0 0 auto;
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+.map-card.map-fullscreen .road-hud {
+  top: max(12px, env(safe-area-inset-top));
+}
+.map-card.map-fullscreen .drive-hud {
+  bottom: 12px;
+}
+body.map-fullscreen-open { overflow: hidden; }
+
+@media (max-width: 620px) {
+  .map-actions { grid-template-columns: 1fr 1fr; }
+  .map-actions button { min-width: 0; padding-left: 8px; padding-right: 8px; }
+  .map-card.map-fullscreen .map-actions { grid-template-columns: 1fr 1fr 1fr 1fr; gap: 5px; padding: 7px 7px max(7px, env(safe-area-inset-bottom)); }
+  .map-card.map-fullscreen .map-actions button { min-height: 44px; font-size: 12px; padding: 6px 4px; }
+  .map-card.map-fullscreen .drive-hud { left: 8px; right: 8px; bottom: 10px; }
+}
+
+/* MapLibre GL — navegação direção-para-cima */
+.maplibregl-canvas { outline: none; }
+.maplibregl-ctrl-top-left { top: 10px; left: 10px; }
+.maplibregl-ctrl-group { border-radius: 12px; overflow: hidden; }
+.maplibregl-popup-content { border-radius: 12px; font-family: inherit; }
+.maplibregl-marker .map-pin { user-select: none; }
+.map-pin.user {
+  transform-origin: center center;
+  background: #fff;
+  color: var(--blue);
+  box-shadow: 0 2px 9px rgba(0,0,0,.28);
+}
+
+
+/* v14: estado GPS sempre visível sobre o mapa */
+.gps-live-hud { position:absolute; z-index:8; top:12px; right:12px; max-width:min(280px,calc(100% - 36px)); padding:8px 10px; border-radius:12px; border:1px solid rgba(0,0,0,.16); background:rgba(255,255,255,.94); backdrop-filter:blur(8px); box-shadow:0 2px 8px rgba(0,0,0,.12); font-size:12px; line-height:1.25; }
+.gps-live-hud strong { display:block; font-size:12px; }
+.gps-live-hud span { display:block; margin-top:2px; color:var(--muted); }
+.gps-live-hud.ok { border-color:#4d8b64; }
+.gps-live-hud.warn { border-color:#b07a20; }
+.gps-live-hud.danger { border-color:#b44343; }
+@media(max-width:700px){ .gps-live-hud{ top:78px; right:8px; max-width:210px; font-size:11px; } }
+
+/* v15: HUD confinado ao mapa + rota dinâmica */
+.route-recalc { color: var(--blue); font-weight: 700; }
+@media (max-width: 620px) {
+  .drive-hud { left: 8px; right: 8px; bottom: 10px; padding: 7px; }
+  .drive-hud strong { font-size: 15px; }
+}
+
+
+/* v16 — modos Estrada e Trajeto */
+.map-actions .view-mode.active {
+  background: #eaf2ff;
+  border-color: #1769d2;
+  color: #124f9d;
+  font-weight: 800;
+}
+.turn-hud {
+  position: absolute;
+  z-index: 730;
+  left: 12px;
+  top: 12px;
+  width: min(460px, calc(100% - 320px));
+  display: grid;
+  grid-template-columns: 70px minmax(0,1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.97);
+  border: 1px solid rgba(23,105,210,.32);
+  box-shadow: 0 3px 14px rgba(0,0,0,.18);
+  pointer-events: none;
+}
+.turn-hud-icon {
+  width: 62px; height: 62px; border-radius: 14px;
+  display:flex; align-items:center; justify-content:center;
+  background:#eef4ff; border:1px solid #c8d9f4; font-size:34px;
+}
+.turn-hud-copy { min-width:0; }
+.turn-hud-copy span { display:block; color:#1769d2; font-size:12px; font-weight:900; letter-spacing:.06em; }
+.turn-hud-copy strong { display:block; margin:2px 0; font-size:20px; line-height:1.12; }
+.turn-hud-copy small { display:block; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.route-mode-hud {
+  position:absolute; z-index:730; left:12px; top:12px;
+  max-width:calc(100% - 320px); padding:9px 12px; border-radius:14px;
+  background:rgba(255,255,255,.96); border:1px solid rgba(23,105,210,.28);
+  box-shadow:0 3px 12px rgba(0,0,0,.15); pointer-events:auto;
+}
+.route-mode-hud span { display:block; font-size:10px; letter-spacing:.09em; color:#1769d2; font-weight:900; }
+.route-mode-hud strong { display:block; font-size:17px; margin-top:2px; }
+.route-mode-hud small { display:block; color:var(--muted); margin-top:2px; }
+.rejoin-hud {
+  position:absolute; z-index:735; left:50%; transform:translateX(-50%); top:96px;
+  max-width:calc(100% - 24px); padding:7px 11px; border-radius:999px;
+  background:rgba(255,248,232,.97); border:1px solid #e5a72b; color:#7d5205;
+  box-shadow:0 2px 9px rgba(0,0,0,.13); pointer-events:none; text-align:center;
+}
+.rejoin-hud strong { font-size:12px; }
+.rejoin-hud span { font-size:12px; margin-left:5px; }
+
+@media (max-width: 620px) {
+  .map-actions { grid-template-columns: 1fr 1fr; }
+  .map-actions #btnGps { grid-column: 1 / -1; }
+  .map-actions button { min-height: 43px; font-size: 12px; padding: 6px 5px; }
+  .turn-hud { left:8px; right:8px; width:auto; top:8px; grid-template-columns:56px minmax(0,1fr); padding:8px; }
+  .turn-hud-icon { width:50px; height:50px; font-size:29px; }
+  .turn-hud-copy strong { font-size:17px; }
+  .turn-hud-copy span, .turn-hud-copy small { font-size:10px; }
+  .route-mode-hud { left:8px; top:8px; max-width:calc(100% - 78px); }
+  .rejoin-hud { top:72px; max-width:calc(100% - 16px); border-radius:12px; }
+  .rejoin-hud strong, .rejoin-hud span { display:block; margin:0; font-size:11px; }
+  .gps-live-hud { top:auto; bottom:76px; right:8px; max-width:190px; font-size:10px; opacity:.92; }
+}
+
+.map-card.map-fullscreen .turn-hud,
+.map-card.map-fullscreen .route-mode-hud { top:max(10px, env(safe-area-inset-top)); }
+.map-card.map-fullscreen .rejoin-hud { top:max(94px, calc(env(safe-area-inset-top) + 78px)); }
+@media (max-width:620px) {
+  .map-card.map-fullscreen .map-actions { grid-template-columns:repeat(3,1fr); }
+  .map-card.map-fullscreen .map-actions #btnGps { grid-column:auto; }
+  .map-card.map-fullscreen .map-actions button { font-size:11px; }
+}
+
+
+/* v17 — navegação visual tipo navegador: estrada à frente, instrução dominante */
+:root { --nav-purple:#5b08a8; --nav-purple-dark:#43027f; --nav-cyan:#28d7ef; }
+
+/* O topo da navegação passa a ser uma faixa escura, legível em condução. */
+.turn-hud {
+  left: 0 !important;
+  right: 0 !important;
+  top: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  padding: 0 !important;
+  display: block !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #050607 !important;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(0,0,0,.30) !important;
+  pointer-events: none;
+  overflow: hidden;
+}
+.turn-hud.hidden { display:none !important; }
+.turn-main {
+  display:grid;
+  grid-template-columns:64px minmax(0,1fr);
+  gap:10px;
+  align-items:center;
+  padding:10px 12px 8px;
+}
+.turn-hud-icon {
+  width:58px !important;
+  height:58px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  color:#fff;
+  font-size:48px !important;
+  line-height:1;
+  font-family:Arial,Helvetica,sans-serif;
+  font-weight:900;
+}
+.turn-hud-copy span {
+  color:#fff !important;
+  font-size:18px !important;
+  font-weight:900 !important;
+  letter-spacing:0 !important;
+  line-height:1;
+}
+.turn-hud-copy strong {
+  color:var(--nav-cyan) !important;
+  margin:3px 0 1px !important;
+  font-size:24px !important;
+  line-height:1.05 !important;
+  white-space:normal;
+}
+.turn-hud-copy small {
+  color:#c9d0d8 !important;
+  font-size:12px !important;
+  line-height:1.15;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.next-turn-strip {
+  min-height:34px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:6px 12px;
+  background:#26282c;
+  border-top:1px solid rgba(255,255,255,.08);
+  color:#fff;
+}
+.next-turn-strip span { color:var(--nav-cyan); font-size:13px; font-weight:800; }
+.next-turn-strip strong { font-size:24px; line-height:1; }
+.next-turn-strip small { min-width:0; color:#e6e9ed; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:12px; }
+
+/* A rota ativa domina o mapa. */
+.map-pin.user {
+  width:54px !important;
+  height:54px !important;
+  border:5px solid rgba(80,96,108,.28) !important;
+  background:rgba(222,231,236,.86) !important;
+  color:var(--nav-cyan) !important;
+  font-size:34px !important;
+  text-shadow:0 1px 1px rgba(0,0,0,.35);
+  box-shadow:0 2px 10px rgba(0,0,0,.24) !important;
+}
+.map-pin.turn { border-color:var(--nav-purple) !important; color:var(--nav-purple) !important; }
+
+/* HUD GPS passa a ser discreto, sem tapar a navegação. */
+.gps-live-hud.ok {
+  top:auto !important;
+  right:8px !important;
+  bottom:94px !important;
+  max-width:170px !important;
+  padding:5px 7px !important;
+  opacity:.78;
+  font-size:9px !important;
+}
+.gps-live-hud.ok span { display:none; }
+
+/* No modo estrada, os cartões antigos são substituídos por uma barra inferior de navegação. */
+.nav-bottom-hud {
+  position:absolute;
+  z-index:760;
+  left:0;
+  right:0;
+  bottom:0;
+  display:grid;
+  grid-template-columns:56px minmax(0,1fr) auto;
+  gap:8px;
+  align-items:center;
+  min-height:64px;
+  padding:7px 10px calc(7px + env(safe-area-inset-bottom));
+  background:rgba(247,248,250,.95);
+  border-top:1px solid rgba(0,0,0,.12);
+  backdrop-filter:blur(10px);
+  box-shadow:0 -2px 9px rgba(0,0,0,.10);
+}
+.nav-round-btn {
+  width:48px;
+  height:48px;
+  min-height:48px;
+  padding:0;
+  border-radius:50%;
+  background:#373b40;
+  color:#fff;
+  border:0;
+  font-size:28px;
+}
+.nav-bottom-summary { min-width:0; line-height:1.08; }
+.nav-bottom-summary strong { display:block; font-size:18px; }
+.nav-bottom-summary span { display:block; color:#52606d; font-size:12px; margin-top:2px; }
+.nav-bottom-summary small { display:block; color:#6d7782; font-size:11px; margin-top:2px; }
+.nav-overview-btn {
+  min-height:38px;
+  padding:7px 11px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:800;
+  background:#fff;
+}
+
+/* O HUD de bateria clássico desaparece durante navegação de estrada. */
+body.bt-nav-road .drive-hud { display:none !important; }
+body.bt-nav-road .nav-bottom-hud { display:grid !important; }
+body:not(.bt-nav-road) .nav-bottom-hud { display:none !important; }
+
+/* Controlo de zoom abaixo da instrução para não ficar por trás dela. */
+body.bt-nav-road .maplibregl-ctrl-top-left { top:118px; }
+body.bt-nav-road .road-hud { display:none !important; }
+
+/* Mais área de mapa e perspetiva de condução em telemóvel. */
+@media (max-width:620px) {
+  #map, .map-fallback { height:min(72vh, 650px) !important; min-height:500px; }
+  .turn-main { grid-template-columns:56px minmax(0,1fr); padding:8px 10px 6px; }
+  .turn-hud-icon { width:50px !important; height:50px !important; font-size:42px !important; }
+  .turn-hud-copy span { font-size:17px !important; }
+  .turn-hud-copy strong { font-size:21px !important; }
+  .turn-hud-copy small { font-size:11px !important; }
+  .next-turn-strip { min-height:32px; padding:5px 10px; }
+  body.bt-nav-road .maplibregl-ctrl-top-left { top:106px; }
+  .rejoin-hud { top:112px !important; }
+  .gps-live-hud.ok { bottom:76px !important; }
+}
+
+.map-card.map-fullscreen .turn-hud { top:max(0px, env(safe-area-inset-top)) !important; }
+.map-card.map-fullscreen .nav-bottom-hud { bottom:0; }
+.map-card.map-fullscreen .map-actions { display:none; }
+.map-card.map-fullscreen .map-viewport { height:100%; }
+
+/* No modo trajeto regressa ao aspeto informativo. */
+body.bt-nav-route .gps-live-hud.ok { bottom:12px !important; }
+
+/* v18 — navegação visual Waze-like, rota visível e saída segura */
+.exit-fullscreen-overlay {
+  position:fixed;
+  z-index:2147483646;
+  top:max(10px, env(safe-area-inset-top));
+  right:max(10px, env(safe-area-inset-right));
+  min-width:88px;
+  height:46px;
+  min-height:46px;
+  padding:0 14px;
+  border-radius:999px;
+  border:2px solid rgba(255,255,255,.9);
+  background:rgba(10,10,12,.94);
+  color:#fff;
+  font-size:16px;
+  font-weight:900;
+  line-height:1;
+  box-shadow:0 3px 14px rgba(0,0,0,.38);
+  pointer-events:auto;
+}
+.exit-fullscreen-overlay.hidden { display:none !important; }
+.map-card.map-fullscreen .exit-fullscreen-overlay { display:flex !important; align-items:center; justify-content:center; }
+
+.exit-fullscreen-bottom {
+  position:fixed;
+  z-index:2147483646;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:max(14px, calc(env(safe-area-inset-bottom) + 8px));
+  min-width:190px;
+  min-height:46px;
+  padding:9px 18px;
+  border-radius:999px;
+  border:2px solid rgba(255,255,255,.9);
+  background:rgba(10,10,12,.94);
+  color:#fff;
+  font-size:14px;
+  font-weight:900;
+  box-shadow:0 3px 14px rgba(0,0,0,.38);
+  pointer-events:auto;
+}
+.exit-fullscreen-bottom.hidden { display:none !important; }
+.map-card.map-fullscreen .exit-fullscreen-bottom { display:block !important; }
+
+.route-mode-hud { padding-bottom:10px; }
+.back-road-overlay {
+  display:block;
+  width:100%;
+  margin-top:8px;
+  min-height:38px;
+  padding:7px 10px;
+  border-radius:10px;
+  border:1px solid rgba(23,105,210,.28);
+  background:#1769d2;
+  color:#fff;
+  font-size:12px;
+  font-weight:800;
+}
+
+/* Etiquetas das próximas estradas diretamente sobre o trajeto, como num GPS. */
+.route-road-label {
+  max-width:165px;
+  padding:5px 8px;
+  border-radius:7px;
+  background:#5b08a8;
+  color:#fff;
+  border:2px solid rgba(255,255,255,.95);
+  box-shadow:0 1px 5px rgba(0,0,0,.28);
+  font-size:11px;
+  font-weight:800;
+  line-height:1.12;
+  white-space:normal;
+  text-align:center;
+  pointer-events:none;
+}
+.route-road-label-1 { opacity:.93; }
+.route-road-label-2 { opacity:.86; font-size:10px; }
+
+/* A linha ativa é o elemento dominante. O basemap fica ligeiramente menos forte. */
+body.bt-nav-road .maplibregl-canvas { filter:saturate(.86) contrast(.97); }
+body.bt-nav-road .route-road-label { filter:none; }
+
+/* No modo trajeto há sempre uma forma clara de regressar ao modo de condução. */
+body.bt-nav-route .route-mode-hud { max-width:min(310px, calc(100% - 76px)); }
+
+@media (max-width:620px) {
+  .exit-fullscreen-overlay { width:42px; height:42px; min-height:42px; font-size:22px; }
+  .route-road-label { max-width:130px; font-size:10px; padding:4px 6px; }
+  body.bt-nav-route .route-mode-hud { max-width:calc(100% - 62px); }
+}
+
+/* v19 — saídas sempre utilizáveis */
+.route-mode-hud, .route-mode-hud * { pointer-events:auto !important; }
+.back-road-overlay { position:relative; z-index:2; cursor:pointer; }
+@media (max-width:620px) {
+  .exit-fullscreen-overlay { min-width:78px; height:42px; min-height:42px; font-size:14px; padding:0 11px; }
+  .exit-fullscreen-bottom { min-width:170px; min-height:42px; font-size:13px; }
+}
+
+/* v20 — rota ativa garantida por overlay SVG acima do basemap */
+.nav-route-overlay {
+  position:absolute;
+  inset:0;
+  z-index:520;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  overflow:hidden;
+}
+.nav-route-overlay path {
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;
+}
+.nav-route-overlay-casing {
+  stroke:#ffffff;
+  stroke-width:22px;
+  opacity:1;
+}
+.nav-route-overlay-main {
+  stroke:#5b08a8;
+  stroke-width:15px;
+  opacity:1;
+}
+.nav-route-overlay-connector {
+  stroke:#5b08a8;
+  stroke-width:11px;
+  stroke-dasharray:16 10;
+  opacity:.96;
+}
+.maplibregl-marker { z-index:540 !important; }
+body.bt-nav-road .nav-route-overlay-main { stroke-width:16px; }
+body.bt-nav-road .nav-route-overlay-casing { stroke-width:24px; }
+@media (max-width:620px) {
+  .nav-route-overlay-main { stroke-width:15px; }
+  .nav-route-overlay-casing { stroke-width:23px; }
+  .nav-route-overlay-connector { stroke-width:10px; }
+}
+
+/* v22 — Trajeto mostra toda a viagem restante, não apenas a perna ativa */
+body.bt-nav-route .nav-route-overlay-main { stroke-width: 12px; }
+body.bt-nav-route .nav-route-overlay-casing { stroke-width: 19px; }

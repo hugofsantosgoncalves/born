@@ -1,0 +1,26 @@
+BornTrip FINAL v22 — CACÉM + IC19 + ROTA COMPLETA
+
+1. No repositório GitHub "born", substitua TODOS os ficheiros da versão anterior pelos deste ZIP.
+2. Confirme que index.html, app-v22.js, styles-v22.css, manifest.webmanifest, .nojekyll e a pasta icons ficam na raiz.
+3. GitHub: Settings > Pages > Deploy from a branch > main > /(root).
+4. Aguarde o deployment terminar.
+5. No PC: Ctrl+F5.
+6. No iPhone: abra no Safari e autorize Localização + Localização precisa.
+
+Comportamento v22:
+- Rota ativa SEMPRE desenhada por cima do mapa: branco largo + roxo grosso, como navegador.
+- Quando está fora da rota, aparece uma ligação roxa tracejada desde a posição GPS até ao ponto de entrada no percurso.
+- Modo ESTRADA mantém a rota à frente, com direção-para-cima e instrução dominante.
+- A baixa velocidade, a câmara orienta-se pela própria estrada calculada para evitar rumos GPS instáveis.
+- Modo TRAJETO continua disponível e existe saída segura do ecrã inteiro.
+- GPS real, recálculo automático, bateria e carregadores mantidos.
+
+
+NOVO v22:
+- Ida obrigatoriamente por Cacém; depois o router escolhe a alternativa mais rápida para sul.
+- A navegação tem Cacém como primeiro destino e só depois Aljustrel/destino.
+- Trajeto mostra a perna ativa completa, em vez de terminar poucos km à frente.
+- Os carregadores deixaram de ser waypoints rodoviários obrigatórios; só são usados quando a bateria exige.
+
+
+V22: no modo TRAJETO a linha roxa mostra toda a viagem restante: Cacém → IC19 → A2 → A22 → Isla Canela.

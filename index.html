@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="BornTrip">
+  <meta name="description" content="BornTrip: viagem Abóboda → Cacém → Isla Canela para CUPRA Born 58 kWh, com GPS, navegação passo a passo e Waze.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link id="maplibreCss" rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css'">
+  <link rel="stylesheet" href="./styles-v22.css?v=21.0.0">
+  <title>BornTrip — CUPRA Born 58 kWh</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">CUPRA Born · 58 kWh</div>
+        <h1>BornTrip</h1>
+        <div class="subhead">Abóboda → Cacém → Isla Canela</div>
+      </div>
+      <span id="gpsPill" class="pill neutral">GPS desligado</span>
+    </header>
+
+    <section class="trip-switch" aria-label="Sentido da viagem">
+      <button id="btnIda" class="seg active" type="button">IDA<br><small>Abóboda → Cacém → Isla Canela</small></button>
+      <button id="btnVolta" class="seg" type="button">VOLTA<br><small>Isla Canela → Abóboda</small></button>
+    </section>
+
+    <section class="hero-grid" aria-live="polite">
+      <div class="metric battery-card">
+        <span class="label">Bateria agora</span>
+        <strong id="batteryNow">100%</strong>
+        <small id="batterySource">estimativa inicial</small>
+      </div>
+      <div class="metric">
+        <span class="label">Falta</span>
+        <strong id="kmLeft">—</strong>
+        <small id="etaLeft">—</small>
+      </div>
+      <div class="metric">
+        <span class="label">Chegada prevista</span>
+        <strong id="batteryArrival">—</strong>
+        <small id="arrivalStatus">a calcular</small>
+      </div>
+    </section>
+
+    <div id="safetyBanner" class="status-banner neutral">A preparar a viagem…</div>
+
+    <section class="map-card" aria-label="Mapa da viagem">
+      <div class="map-viewport">
+        <div id="map"></div>
+        <svg id="navRouteOverlay" class="nav-route-overlay hidden" aria-hidden="true" preserveAspectRatio="none">
+          <path id="navRouteOverlayCasing" class="nav-route-overlay-casing"></path>
+          <path id="navRouteOverlayMain" class="nav-route-overlay-main"></path>
+          <path id="navRouteOverlayConnector" class="nav-route-overlay-connector"></path>
+        </svg>
+        <button id="btnExitFullscreenOverlay" class="exit-fullscreen-overlay hidden" type="button" aria-label="Sair do mapa em ecrã inteiro">✕ Sair</button>
+        <button id="btnExitFullscreenBottom" class="exit-fullscreen-bottom hidden" type="button">Sair do ecrã inteiro</button>
+        <div id="roadHud" class="road-hud hidden" aria-live="polite">
+          <span>MODO NAVEGAÇÃO · DIREÇÃO ↑</span>
+          <strong id="roadHudName">Estrada atual</strong>
+        </div>
+        <div id="gpsLiveHud" class="gps-live-hud warn" aria-live="assertive">
+          <strong>GPS: desligado</strong>
+          <span id="gpsLiveDetail">Ative o GPS para obter a posição real.</span>
+        </div>
+        <div id="turnHud" class="turn-hud hidden" aria-live="polite">
+          <div class="turn-main">
+            <div id="turnHudIcon" class="turn-hud-icon">↑</div>
+            <div class="turn-hud-copy">
+              <span id="turnHudDistance">A preparar rota</span>
+              <strong id="turnHudRoad">Siga o trajeto</strong>
+              <small id="turnHudInstruction">A calcular a próxima manobra…</small>
+            </div>
+          </div>
+          <div id="nextTurnStrip" class="next-turn-strip">
+            <span>e a seguir</span>
+            <strong id="nextTurnHudIcon">↑</strong>
+            <small id="nextTurnHudText">continue em frente</small>
+          </div>
+        </div>
+        <div id="routeModeHud" class="route-mode-hud hidden" aria-live="polite">
+          <span>TRAJETO ATIVO</span>
+          <strong id="routeModeTarget">—</strong>
+          <small id="routeModeMeta">A calcular percurso…</small>
+          <button id="btnBackToRoadOverlay" class="back-road-overlay" type="button">🛣 Voltar à estrada</button>
+        </div>
+        <div id="rejoinHud" class="rejoin-hud hidden" aria-live="assertive">
+          <strong id="rejoinText">Entrar no trajeto</strong>
+          <span id="rejoinDetail">A calcular…</span>
+        </div>
+        <div id="driveHud" class="drive-hud hidden" aria-live="polite">
+          <div><span>Bateria</span><strong id="driveBattery">—</strong></div>
+          <div><span>Falta</span><strong id="driveKm">—</strong></div>
+          <div><span>Próxima</span><strong id="driveTurn">—</strong></div>
+        </div>
+        <div id="navBottomHud" class="nav-bottom-hud hidden" aria-live="polite">
+          <button id="btnRecenterOverlay" class="nav-round-btn" type="button" aria-label="Recentrar">⌖</button>
+          <div class="nav-bottom-summary">
+            <strong id="navBottomEta">—</strong>
+            <span id="navBottomMeta">—</span>
+            <small id="navBottomBattery">Bateria —</small>
+          </div>
+          <button id="btnOverviewOverlay" class="nav-overview-btn" type="button">Trajeto</button>
+        </div>
+        <div id="mapFallback" class="map-fallback hidden">
+          <div>
+            <strong>Não foi possível carregar o motor do mapa.</strong>
+            <p>A ligação pode estar ativa; tente atualizar a página. Os cálculos de bateria continuam disponíveis e o Waze pode ser aberto pelo botão abaixo.</p>
+          </div>
+        </div>
+      </div>
+      <div class="map-actions">
+        <button id="btnGps" class="primary" type="button">📍 GPS</button>
+        <button id="btnCenter" class="view-mode active" type="button">🛣 Estrada</button>
+        <button id="btnRouteView" class="view-mode" type="button">🧭 Trajeto</button>
+        <button id="btnFullscreen" type="button">⛶ Ecrã inteiro</button>
+        <button id="btnWazeMap" type="button">Waze</button>
+      </div>
+    </section>
+
+    <section class="card navigation-card" aria-live="polite">
+      <div class="section-title-row">
+        <div>
+          <h2>Navegação</h2>
+          <p>Instruções passo a passo dentro do BornTrip ou navegação completa no Waze.</p>
+        </div>
+        <span id="navStateBadge" class="pill neutral">Parada</span>
+      </div>
+
+      <div class="nav-next">
+        <div id="navTurnIcon" class="nav-turn-icon" aria-hidden="true">⬆️</div>
+        <div class="nav-instruction">
+          <span id="navDistanceToTurn" class="label">Ative o GPS e inicie a navegação</span>
+          <strong id="navInstruction">Pronto para navegar</strong>
+          <small id="navRoad">O BornTrip escolherá o próximo carregador necessário ou o destino.</small>
+        </div>
+      </div>
+
+      <div class="nav-meta">
+        <div><span class="label">Destino ativo</span><strong id="navTarget">—</strong></div>
+        <div><span class="label">Falta</span><strong id="navRemaining">—</strong></div>
+        <div><span class="label">ETA</span><strong id="navEta">—</strong></div>
+      </div>
+
+      <div id="navFollowing" class="nav-following">A instrução seguinte aparecerá aqui.</div>
+      <div class="button-row three nav-buttons">
+        <button id="btnNavMode" class="primary" type="button">▶ Iniciar navegação</button>
+        <button id="btnVoice" type="button">🔊 Voz ligada</button>
+        <button id="btnWaze" type="button">Abrir Waze</button>
+      </div>
+      <div id="navFeedback" class="tiny-note" aria-live="polite"></div>
+    </section>
+
+    <section class="card next-charge-card">
+      <div class="section-title-row">
+        <div>
+          <h2>Próxima decisão de carga</h2>
+          <p id="nextChargeSub">A calcular com a sua reserva mínima.</p>
+        </div>
+        <span id="nextChargeBadge" class="pill neutral">A calcular</span>
+      </div>
+      <div class="charge-box">
+        <div>
+          <span class="label">Posto</span>
+          <strong id="nextChargeName">—</strong>
+        </div>
+        <div>
+          <span class="label">Distância</span>
+          <strong id="nextChargeKm">—</strong>
+        </div>
+        <div>
+          <span class="label">Bateria prevista</span>
+          <strong id="nextChargeBattery">—</strong>
+        </div>
+      </div>
+      <div class="button-row three">
+        <button id="btnCharged" class="primary" type="button">⚡ Carreguei</button>
+        <button id="btnChargeUnavailable" type="button">⚠️ Indisponível</button>
+        <button id="btnOpenChargeApp" type="button">Abrir app</button>
+      </div>
+      <div id="chargeFeedback" class="tiny-note" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2>Sincronizar bateria real</h2>
+      <p>Veja a percentagem no painel do Born, introduza-a aqui e todas as previsões são recalculadas a partir deste ponto.</p>
+      <div class="inline-form">
+        <label for="realBattery">Bateria real (%)</label>
+        <input id="realBattery" type="number" min="1" max="100" step="1" value="100" inputmode="numeric">
+        <button id="btnSyncBattery" class="primary" type="button">Atualizar</button>
+      </div>
+      <div id="syncFeedback" class="tiny-note" aria-live="polite"></div>
+    </section>
+
+    <section class="card chargers-card">
+      <div class="section-title-row">
+        <div>
+          <h2>Carregadores do percurso</h2>
+          <p>Se um posto estiver ocupado ou avariado, marque-o como indisponível e a recomendação muda.</p>
+        </div>
+      </div>
+      <div id="chargerList" class="charger-list"></div>
+    </section>
+
+    <details class="card settings">
+      <summary>Definições</summary>
+      <div class="settings-grid">
+        <label>
+          Consumo (kWh/100 km)
+          <input id="consumption" type="number" min="12" max="35" step="0.1" value="20.5">
+        </label>
+        <label>
+          Reserva mínima (%)
+          <input id="reserve" type="number" min="5" max="40" step="1" value="15">
+        </label>
+        <label>
+          Carregar até
+          <select id="chargeTarget">
+            <option value="80">80%</option>
+            <option value="90" selected>90%</option>
+            <option value="100">100%</option>
+          </select>
+        </label>
+        <label>
+          Bateria à partida (%)
+          <input id="startBattery" type="number" min="1" max="100" step="1" value="100">
+        </label>
+      </div>
+      <button id="btnReset" type="button">Reiniciar esta viagem</button>
+    </details>
+
+    <section class="card info-card">
+      <h2>Como usar em viagem</h2>
+      <ol>
+        <li>Ative o GPS e aguarde <strong>POSIÇÃO RECEBIDA</strong>. O contador de fixes deve aumentar e as coordenadas devem mudar quando se desloca; depois o mapa entra em <strong>Modo Navegação</strong>: segue a sua posição, <strong>roda com a direção da marcha</strong> e mantém o carro sempre orientado para cima, com a estrada à frente.</li>
+        <li>Use <strong>Estrada</strong> para conduzir até à próxima etapa e <strong>Trajeto</strong> para ver <strong>toda a viagem restante até Isla Canela</strong>, mesmo antes de chegar ao Cacém. Use <strong>Ecrã inteiro</strong> para maximizar qualquer dos modos.</li>
+        <li>Depois de receber a posição GPS, a <strong>navegação inicia automaticamente</strong> e recalcula a rota a partir do local onde está. Se estiver fora da estrada escolhida, mostra <strong>Entrar no trajeto em X m</strong>; se se desviar, volta a calcular automaticamente.</li>
+        <li>Se a percentagem estimada diferir do carro, use <strong>Sincronizar bateria real</strong>.</li>
+        <li>Depois de carregar, toque em <strong>Carreguei</strong> e confirme a percentagem final.</li>
+        <li>Se um carregador falhar, marque-o <strong>Indisponível</strong>; a navegação muda para o próximo ponto seguro.</li>
+        <li>Use <strong>Abrir Waze</strong> quando quiser trânsito em tempo real e navegação completa do Waze.</li>
+      </ol>
+    </section>
+
+    <footer>
+      <p><strong>Nota:</strong> esta PWA não lê diretamente o estado de carga do CUPRA. A bateria mostrada é calculada a partir da distância percorrida e do consumo, com correção manual pelo valor real do painel.</p>
+      <p>Mapa, rota e instruções passo a passo requerem internet. O GPS requer autorização de localização e HTTPS. A navegação interna não inclui trânsito em tempo real; para isso use o Waze.</p>
+      <p id="routeSource">Rota: a carregar…</p>
+      <p>BornTrip FINAL v22 · Rota completa via Cacém + IC19</p>
+    </footer>
+  </main>
+
+  <dialog id="chargeDialog">
+    <form method="dialog" class="dialog-body">
+      <h2>Confirmar carregamento</h2>
+      <p>Introduza a percentagem que o Born mostra no fim da carga.</p>
+      <label for="chargedBattery">Bateria após carga (%)</label>
+      <input id="chargedBattery" type="number" min="1" max="100" step="1" value="90" inputmode="numeric">
+      <div class="dialog-actions">
+        <button value="cancel" type="submit">Cancelar</button>
+        <button id="btnConfirmCharge" class="primary" value="default" type="button">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    // MapLibre GL 5.x fornece um bundle clássico compatível com GitHub Pages.
+    // A v9 tentava carregar o ficheiro clássico da v6, que passou a ESM-only.
+    // Isso fazia a página interpretar erradamente o problema como falta de internet.
+    window.BT_MAPLIBRE_READY = new Promise((resolve) => {
+      const sources = [
+        'https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js',
+        'https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js'
+      ];
+      let i = 0;
+      const tryNext = () => {
+        if (window.maplibregl) { resolve(true); return; }
+        if (i >= sources.length) { resolve(false); return; }
+        const script = document.createElement('script');
+        script.src = sources[i++];
+        script.async = true;
+        script.crossOrigin = 'anonymous';
+        let settled = false;
+        const finish = (ok) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          if (ok && window.maplibregl) resolve(true);
+          else { script.remove(); tryNext(); }
+        };
+        const timer = setTimeout(() => finish(false), 10000);
+        script.onload = () => finish(true);
+        script.onerror = () => finish(false);
+        document.head.appendChild(script);
+      };
+      tryNext();
+    });
+
+    window.addEventListener('error', (event) => {
+      const b = document.getElementById('safetyBanner');
+      if (b && b.textContent.includes('A preparar')) {
+        b.className = 'status-banner danger';
+        b.textContent = 'Erro ao iniciar. Atualize a página; se persistir, substitua todos os ficheiros pela versão final.';
+      }
+      console.error('BornTrip:', event.error || event.message);
+    });
+  </script>
+  <script src="./app-v22.js?v=21.0.0"></script>
+</body>
+</html>

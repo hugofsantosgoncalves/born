@@ -1,0 +1,26 @@
+{
+  "name": "BornTrip GPS",
+  "short_name": "BornTrip",
+  "description": "Viagem Abóboda → Cacém → Isla Canela com paragem obrigatória no Cacém, percurso via IC19, navegação visual direção-para-cima, GPS real, recálculo automático e previsão de bateria para CUPRA Born 58 kWh.",
+  "start_url": "./?v=20.0.0",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#ffffff",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "id": "./?borntrip-v22"
+}
